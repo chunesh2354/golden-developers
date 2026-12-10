@@ -1,0 +1,168 @@
+/* Golden Developers — polish layer.
+   Loaded after site.css. Adds motion, depth and interaction detail on top of
+   the original design without changing its layout, palette or typography. */
+
+:root {
+  --gd-ease: cubic-bezier(.2, .7, .2, 1);
+  --gd-shadow-sm: 0 1px 2px #173c310a, 0 6px 18px #173c310d;
+  --gd-shadow-lg: 0 2px 4px #173c310d, 0 22px 48px #173c3122;
+}
+
+::selection { background: #e4cf9a; color: #173c31; }
+html { scrollbar-color: #b9c2ae #f3f2e9; }
+body { text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 2px solid #bc9a58; outline-offset: 3px; }
+.hero :focus-visible, .footer :focus-visible, .project-banner :focus-visible,
+.visit-band :focus-visible, .topbar :focus-visible { outline-color: #e4cf9a; }
+
+/* ---------- Header ---------- */
+.header { transition: box-shadow .3s, background-color .3s; }
+.header.gd-scrolled { background: #fcfbf8fc; box-shadow: 0 1px 0 #0000000f, 0 10px 30px #173c3114; }
+.header .brand > img { transition: transform .4s var(--gd-ease); }
+.header .brand:hover > img { transform: translateY(-2px) scale(1.04); }
+.nav a { transition: color .2s; }
+.nav a:hover, .nav a.active { color: #86652b; }
+.nav a:after { height: 2px; transition: width .3s var(--gd-ease); }
+
+/* ---------- Buttons and links ---------- */
+.btn {
+  position: relative; overflow: hidden;
+  transition: background .25s, color .25s, border-color .25s, transform .25s var(--gd-ease), box-shadow .25s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #173c3126; }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn .arrow, .btn > span[aria-hidden], .text-link > span[aria-hidden] {
+  display: inline-block; transition: transform .3s var(--gd-ease);
+}
+.btn:hover .arrow, .btn:hover > span[aria-hidden],
+.text-link:hover > span[aria-hidden] { transform: translate(3px, -3px); }
+.text-link { transition: color .2s, border-color .2s, gap .3s var(--gd-ease); }
+.text-link:hover { border-bottom-color: #86652b; }
+/* A soft sheen crosses gold buttons on hover. */
+.btn:not(.outline):not(.light-outline):not(.dark):before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #ffffff55 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.btn:not(.outline):not(.light-outline):not(.dark):hover:before { transform: translateX(120%); transition: transform .7s var(--gd-ease); }
+
+/* ---------- Hero ---------- */
+.company-hero .hero-image { transition: opacity 1.2s ease; }
+.company-hero .hero-image img { transform: scale(1.01); will-change: transform; }
+.company-hero .hero-image.active img { animation: gd-kenburns 9s ease-out both; }
+@keyframes gd-kenburns { from { transform: scale(1.09); } to { transform: scale(1.01); } }
+.gd-hero-in { animation: gd-rise .8s var(--gd-ease) both; }
+.gd-hero-in.gd-d1 { animation-delay: .08s; }
+.gd-hero-in.gd-d2 { animation-delay: .18s; }
+.gd-hero-in.gd-d3 { animation-delay: .3s; }
+@keyframes gd-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+#hero-progress { transition: width .8s var(--gd-ease); }
+.slide-controls button { transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.slide-controls button:hover { background: #e4cf9a; color: #173c31; border-color: #e4cf9a; transform: scale(1.06); }
+
+/* ---------- View changes (company / project / journal) ---------- */
+#company-view, #project-view, #journal-view, #journal-reader { animation: gd-view .5s ease both; }
+@keyframes gd-view { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Scroll reveal (enabled only when polish.js is running) ---------- */
+.gd-motion .gd-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--gd-ease), transform .8s var(--gd-ease); transition-delay: var(--gd-delay, 0s); }
+.gd-motion .gd-reveal.gd-in { opacity: 1; transform: none; }
+.section-head .eyebrow:before, .section-head .eyebrow:after { transition: width .9s var(--gd-ease) .2s; }
+
+/* ---------- Cards ---------- */
+.portfolio-card, .j-card, .j-feature, .size-card, .document-card, .gallery-tile, .project-row {
+  transition: transform .45s var(--gd-ease), box-shadow .45s var(--gd-ease), border-color .3s;
+}
+.portfolio-card, .j-card, .j-feature, .project-row { box-shadow: var(--gd-shadow-sm); }
+.portfolio-card:hover, .j-card:hover, .j-feature:hover { transform: translateY(-6px); box-shadow: var(--gd-shadow-lg); border-color: #c9b98d; }
+.size-card:hover, .document-card:hover { transform: translateY(-3px); border-color: #bc9a58; box-shadow: var(--gd-shadow-sm); }
+
+.portfolio-picture, .j-cover, .gallery-tile, .project-banner-image, .plan-image-button { overflow: hidden; }
+.portfolio-picture img, .j-cover img, .gallery-tile img { transition: transform 1.1s var(--gd-ease), filter .6s; }
+.portfolio-card:hover .portfolio-picture img,
+.j-card:hover .j-cover img, .j-feature:hover .j-cover img,
+.gallery-tile:hover img { transform: scale(1.06); }
+.gallery-tile:hover { box-shadow: var(--gd-shadow-lg); }
+.portfolio-index { transition: color .3s, transform .45s var(--gd-ease); }
+.portfolio-card:hover .portfolio-index { color: #e4cf9a; transform: translateY(-3px); }
+
+/* A gold rule draws in above each step. */
+.approach-grid article { position: relative; }
+.approach-grid article:before {
+  content: ''; position: absolute; top: 0; left: 0; height: 2px; width: 0;
+  background: #bc9a58; transition: width .9s var(--gd-ease) .15s;
+}
+.approach-grid article.gd-in:before, html:not(.gd-motion) .approach-grid article:before { width: 44px; }
+.approach-grid article { padding-top: 26px; }
+.step-number { transition: color .3s; }
+.approach-grid article:hover .step-number { color: #86652b; }
+
+/* ---------- Forms ---------- */
+.field input, .field select, .field textarea, .j-searchbox input {
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.field input:hover, .field select:hover, .field textarea:hover { border-color: #b9c2ae; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: #bc9a58; background: #fff; box-shadow: 0 0 0 3px #bc9a5833;
+}
+.enquiry-form { box-shadow: var(--gd-shadow-lg); }
+.journal-filter, .plot-number, .tab, .pill { transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.plot-number:hover { transform: translateY(-2px); }
+
+/* ---------- Floating actions ---------- */
+.floating-chat { transition: transform .3s var(--gd-ease), box-shadow .3s, background .2s; }
+.floating-chat:hover { transform: translateY(-3px); background: #237652; box-shadow: 0 12px 28px #12271d55; }
+.floating-chat:after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  border: 1px solid #2f9467; opacity: 0; animation: gd-pulse 3.2s ease-out 2s infinite;
+}
+@keyframes gd-pulse { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18, 1.5); } }
+.quick-enquiry { transition: padding .3s var(--gd-ease), background .2s; }
+.quick-enquiry:hover { padding-right: 18px; background: #d0b06d; }
+
+/* ---------- Dialogs ---------- */
+dialog[open] { animation: gd-dialog .35s var(--gd-ease) both; }
+dialog[open]::backdrop { animation: gd-view .35s ease both; }
+@keyframes gd-dialog { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+.dialog-close { transition: transform .3s var(--gd-ease), background .2s, color .2s; }
+.dialog-close:hover { transform: rotate(90deg); }
+
+/* ---------- Images settle in as they load ---------- */
+.gd-motion img.gd-img { opacity: 0; transition: opacity .7s ease, transform 1.1s var(--gd-ease), filter .6s; }
+.gd-motion img.gd-img.gd-loaded { opacity: 1; }
+
+/* ---------- Journal reading ---------- */
+#j-progress { transition: width .15s linear; }
+.j-body a, .j-sources a { text-decoration-color: #bc9a58; text-underline-offset: 3px; transition: color .2s; }
+.j-body a:hover, .j-sources a:hover { color: #86652b; }
+.j-toc a { transition: color .2s, padding-left .3s var(--gd-ease); }
+.j-toc a:hover { color: #86652b; padding-left: 5px; }
+
+/* ---------- Footer ---------- */
+.footer a { transition: color .2s; }
+.footer-links a:hover, .footer-contact a:hover { color: #e4cf9a; }
+
+/* ---------- Back to top ---------- */
+.gd-top {
+  position: fixed; left: 22px; bottom: 22px; z-index: 44; width: 44px; height: 44px;
+  display: grid; place-items: center; background: #fcfbf7; color: #173c31; cursor: pointer;
+  border: 1px solid #d0d6c4; box-shadow: var(--gd-shadow-sm); font-size: 16px;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .3s, transform .3s var(--gd-ease), background .2s, color .2s, border-color .2s;
+}
+.gd-top.gd-show { opacity: 1; transform: none; pointer-events: auto; }
+.gd-top:hover { background: #173c31; color: #e4cf9a; border-color: #173c31; }
+@media (max-width: 700px) { .gd-top { display: none; } }
+
+/* ---------- Respect reduced motion and print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gd-motion .gd-reveal, .gd-motion img.gd-img { opacity: 1 !important; transform: none !important; }
+  .company-hero .hero-image.active img { animation: none !important; }
+}
+@media print {
+  .gd-motion .gd-reveal, .gd-motion img.gd-img { opacity: 1 !important; transform: none !important; }
+  .gd-top { display: none !important; }
+}
