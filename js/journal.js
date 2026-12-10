@@ -56,7 +56,7 @@ document.addEventListener('click',event=>{
  if(a.dataset.docLink){event.preventDefault();openDocument(a.dataset.docLink);}
 });
 document.querySelectorAll('[data-copy-article]').forEach(b=>b.addEventListener('click',async()=>{
- const slug=(b.dataset.copyArticle.match(/blog\/([^/]+)/)||[])[1];const text=location.protocol==='file:'||!slug?b.dataset.copyArticle:location.origin+location.pathname+'#blog/'+slug;const status=b.parentElement.querySelector('[data-copy-status]');
+ const slug=(b.dataset.copyArticle.match(/blog\/([^/]+)/)||[])[1];const text=location.protocol==='file:'||!slug?b.dataset.copyArticle:new URL('blog/'+slug+'/',document.baseURI).href;const status=b.parentElement.querySelector('[data-copy-status]');
  try{
   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
   else {const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('Copy not permitted');}
