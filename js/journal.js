@@ -79,7 +79,7 @@ $('journal-project-link').addEventListener('click',()=>$('journal-article-dialog
 const form=$('desk-form'), storageKey='golden-journal-editor-v1';
 function formData(){return Object.fromEntries(new FormData(form));}
 function slug(title){return title.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,100)||'your-article';}
-function updateSnippet(){const d=formData();$('snippet-title').textContent=d.seo_title||d.title||'Your article title';$('snippet-description').textContent=d.description||d.excerpt||'Write a clear summary of what this article answers.';$('snippet-url').textContent='goldendevelopers.com › blog › '+slug(d.title||'your-article');}
+function updateSnippet(){const d=formData();$('snippet-title').textContent=d.seo_title||d.title||'Your article title';$('snippet-description').textContent=d.description||d.excerpt||'Write a clear summary of what this article answers.';$('snippet-url').textContent='golden-developers.in › blog › '+slug(d.title||'your-article');}
 function markdown(text){
  // Escape ALL input first. This small renderer allows headings, paragraphs and lists, not raw HTML.
  let out='', paragraph=[], list=[];
