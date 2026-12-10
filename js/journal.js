@@ -35,7 +35,7 @@ window.gdJournalRoute=(hash,initial=false)=>{
   if(chosen)panel.querySelectorAll('[data-reader-cover]').forEach(im=>{im.src=local(im.dataset.readerCover);});
  });
  $('journal-not-found').hidden=!slug||!!post;
- document.title=post?post.seo_title+' | Golden Developers':'The Golden Journal | Golden Developers';
+ document.title=post?post.seo_title+' | Golden Developers':'The Golden Journal | Vijayawada & Amaravati Plot Buying Guides | Golden Developers';
  document.querySelectorAll('.nav a').forEach(a=>{const yes=a.getAttribute('href')==='#blog';a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  $('j-progress').style.width='0';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:'instant'});if(post)document.querySelector('.j-reader-panel:not([hidden]) h1')?.focus({preventScroll:true});}));
