@@ -19,6 +19,7 @@
 
   if (reduce || !('IntersectionObserver' in window)) return;
   root.classList.add('gd-motion');
+  addEventListener('hashchange', () => root.classList.add('gd-ready'), { once: true });
 
   /* Hero copy rises in again each time the slide changes. */
   const heroParts = ['hero-eyebrow', 'hero-title', 'hero-copy'].map(id => document.getElementById(id)).filter(Boolean);
@@ -28,8 +29,7 @@
     el.classList.add('gd-hero-in', 'gd-d' + i);
   });
   if (heroParts.length) {
-    playHero();
-    actions?.classList.add('gd-hero-in', 'gd-d3');
+    /* The first slide is shown as-is; the entrance plays on later slide changes. */
     new MutationObserver(playHero).observe(heroParts[1], { childList: true, characterData: true, subtree: true });
   }
 
