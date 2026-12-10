@@ -98,6 +98,8 @@ posts, _ = json.JSONDecoder().raw_decode(js, js.index(marker) + len(marker))
 
 # ---- home page -----------------------------------------------------------------------------
 page = read('index.html')
+# Article links point at the real article pages so crawlers can follow them.
+page = re.sub(r'href="#blog/([a-z0-9-]+)"', r'href="blog/\1/"', page)
 home_schema = [
     ORG,
     {'@type': 'WebSite', '@id': SITE + '#website', 'url': SITE, 'name': NAME, 'inLanguage': 'en-IN',

@@ -147,7 +147,7 @@ function route(initial=false) {
   currentView = projectRoute ? 'project' : 'company';
   byId('company-view').hidden = projectRoute; byId('project-view').hidden = !projectRoute;
   document.body.classList.toggle('project-mode', projectRoute);
-  document.title = projectRoute ? 'Vijaya Ganapathi Nagar | Golden Developers' : 'Golden Developers | Layouts & Plotted Developments, Vijayawada';
+  document.title = projectRoute ? 'Vijaya Ganapathi Nagar | Golden Developers' : 'Golden Developers | Open Plots & Layouts in Vijayawada, Andhra Pradesh';
   if (projectRoute) setEnquiryProject('vgn');
   const target = projectRoute ? routeMap[hash] : (hash.slice(1) || 'home');
   document.querySelectorAll('.nav a').forEach(a => {
